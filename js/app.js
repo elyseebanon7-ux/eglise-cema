@@ -27,7 +27,9 @@ const elCaption = document.getElementById("scene-caption");
 const elHudTop = document.getElementById("scene-hud-top");
 const elWelcomeLayer = document.getElementById("church-welcome-layer");
 const elScrollCue = document.getElementById("scroll-cue");
-const chapterBtns = [...document.querySelectorAll(".chapter-btn")];
+const elBtnAutoplay = document.getElementById("btn-autoplay");
+const chapterBtns = [...document.querySelectorAll(".chapter-btn[data-chapter]")];
+let autoPlayActive = false;
 
 const scene = new CemaChurchScene(canvas);
 const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -97,20 +99,57 @@ window.addEventListener("resize", () => {
   syncScroll();
 });
 
-// Clic sur les 4 étapes pour sauter directement à un moment de la visite
+// Clic sur les 5 étapes pour sauter directement à un moment de la visite
 chapterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
+    stopAutoplay();
     const targetP = Number(btn.dataset.chapter || 0);
     const maxScroll = Math.max(1, journeyTrack.offsetHeight - window.innerHeight);
     window.scrollTo({ top: Math.round(targetP * maxScroll), behavior: "smooth" });
   });
 });
 
-// Boucle 60 FPS fluide
+function stopAutoplay() {
+  if (!autoPlayActive) return;
+  autoPlayActive = false;
+  elBtnAutoplay.classList.remove("playing");
+  elBtnAutoplay.textContent = "▶ Lecture auto";
+}
+
+elBtnAutoplay.addEventListener("click", () => {
+  if (autoPlayActive) {
+    stopAutoplay();
+    return;
+  }
+  const maxScroll = Math.max(1, journeyTrack.offsetHeight - window.innerHeight);
+  if (getScrollProgress() >= 0.92) {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  autoPlayActive = true;
+  elBtnAutoplay.classList.add("playing");
+  elBtnAutoplay.textContent = "⏸ Pause";
+});
+
+// Arrête proprement la lecture auto si le visiteur reprend la main à la molette ou au toucher
+window.addEventListener("wheel", stopAutoplay, { passive: true });
+window.addEventListener("touchstart", stopAutoplay, { passive: true });
+
+// Boucle 60 FPS fluide (gère aussi le défilement doux de la Lecture auto)
 let lastTs = performance.now();
 function animate(ts) {
   const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
   lastTs = ts;
+  if (autoPlayActive) {
+    const maxScroll = Math.max(1, journeyTrack.offsetHeight - window.innerHeight);
+    const nextY = window.scrollY + maxScroll * 0.068 * dt;
+    if (nextY >= maxScroll * 0.96) {
+      window.scrollTo({ top: Math.round(maxScroll * 0.96), behavior: "auto" });
+      stopAutoplay();
+    } else {
+      window.scrollTo({ top: nextY, behavior: "auto" });
+    }
+    syncScroll();
+  }
   scene.step(dt);
   requestAnimationFrame(animate);
 }

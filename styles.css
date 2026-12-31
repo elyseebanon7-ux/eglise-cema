@@ -354,6 +354,17 @@ h1, h2, h3 {
   color: var(--navy);
 }
 
+.chapter-btn.chapter-play {
+  border-color: rgba(52, 211, 153, 0.7);
+  background: rgba(6, 78, 59, 0.82);
+  color: #ecfdf5;
+}
+
+.chapter-btn.chapter-play.playing {
+  background: #10b981;
+  color: #06281e;
+}
+
 /* === BOUTONS === */
 .btn-gold, .btn-navy, .btn-outline-light, .btn-emerald {
   display: inline-flex;
