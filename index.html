@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Église CEMA — Bienvenue dans la maison de Dieu</title>
+  <meta name="description" content="Site officiel de l’Église CEMA : horaires des cultes, affiches, programmes, ministères, prédications et intentions de prière." />
+  <meta property="og:title" content="Église CEMA — Bienvenue dans la maison de Dieu" />
+  <meta property="og:description" content="Entrez dans le sanctuaire de l’Église CEMA : cultes, affiches officielles, ministères et prière." />
+  <meta property="og:image" content="./assets/cema-1-marche.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" as="image" href="./assets/cema-1-marche.jpg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Barre de navigation supérieure -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#entree" class="brand" aria-label="Accueil Église CEMA">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3V21M6 9H18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ÉGLISE CEMA</strong>
+          <small>Foi · Prière · Fraternité</small>
+        </span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <a href="#entree">Entrée</a>
+        <a href="#affiches">Affiches</a>
+        <a href="#programmes">Cultes</a>
+        <a href="#ministeres">Ministères</a>
+        <a href="#messages">Messages</a>
+        <a href="#contact" class="nav-cta">Prière &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         SÉQUENCE IMMERSIVE AU DÉFILEMENT :
+         Marche -> Entrée dans l'église -> Fidèles qui s'asseyent -> Chaire
+         -> Affichage dans l'église : « Bienvenue à l'église CEMA »
+         ================================================================= -->
+    <section id="entree" class="journey-track" aria-label="Entrée immersive dans l’Église CEMA">
+      <div class="journey-sticky">
+        <canvas id="church-canvas" aria-label="Scène animée : des personnes marchent vers l’église CEMA, entrent, s’asseyent face à la chaire"></canvas>
+
+        <!-- Légende discrète suivant les 4 actes du défilement -->
+        <div class="scene-hud-top" id="scene-hud-top">
+          <span class="scene-step-pill" id="scene-step-pill">Étape 1 / 4 · En chemin vers l’église</span>
+          <p class="scene-caption" id="scene-caption">
+            Défilez doucement vers le bas : l’assemblée marche ensemble vers les portes de l’Église CEMA.
+          </p>
+        </div>
+
+        <!-- Page d'accueil qui s'affiche DANS l'église face à la chaire -->
+        <div class="church-welcome-layer" id="church-welcome-layer" aria-hidden="true">
+          <div class="church-welcome-card">
+            <div class="welcome-cross" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5V21.5M5.5 9H18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="welcome-eyebrow">SANCTUAIRE · MAISON DE PRIÈRE</p>
+            <h1 id="welcome-title">Bienvenue à l'église CEMA</h1>
+            <p class="welcome-subtitle" id="welcome-slogan"></p>
+            <blockquote class="welcome-verse">
+              <span id="welcome-verse-text"></span>
+              <cite id="welcome-verse-ref"></cite>
+            </blockquote>
+            <div class="welcome-actions">
+              <a href="#affiches" class="btn-gold">Voir nos affiches &amp; programmes</a>
+              <a href="#contact" class="btn-outline-light">Déposer une prière</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicateur de scroll & accès rapide aux 4 temps de la scène -->
+        <div class="scene-hud-bottom">
+          <div class="scroll-cue" id="scroll-cue">
+            <span>Défilez vers le bas pour entrer dans l’église</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </div>
+          <div class="chapter-dots" role="group" aria-label="Étapes de la visite">
+            <button type="button" class="chapter-btn active" data-chapter="0.02">1. Marche</button>
+            <button type="button" class="chapter-btn" data-chapter="0.40">2. Entrée &amp; Bancs</button>
+            <button type="button" class="chapter-btn" data-chapter="0.68">3. La Chaire</button>
+            <button type="button" class="chapter-btn" data-chapter="0.93">4. Bienvenue CEMA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDEAU PROCHAIN CULTE (Compte à rebours en direct) -->
+    <section class="next-service-bar" aria-label="Prochain culte dominical">
+      <div class="container next-service-inner">
+        <div>
+          <span class="kicker">PROCHAIN GRAND RENDEZ-VOUS</span>
+          <h2 id="next-service-title">Grand Culte Dominical · Dimanche à 09h00</h2>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd-box"><strong id="cd-jours">00</strong><span>Jours</span></div>
+          <div class="cd-box"><strong id="cd-heures">00</strong><span>Heures</span></div>
+          <div class="cd-box"><strong id="cd-minutes">00</strong><span>Min</span></div>
+          <div class="cd-box"><strong id="cd-secondes">00</strong><span>Sec</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : AFFICHES & ANNONCES À LA UNE -->
+    <section id="affiches" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">VIE DE L’ÉGLISE</span>
+            <h2>Affiches &amp; Programmes à la une</h2>
+            <p class="section-lead">
+              Retrouvez les affiches officielles de nos cultes, veillées, forums jeunesse et actions solidaires.
+              Cliquez sur une affiche pour l’agrandir ou la télécharger au format image PNG.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrer les affiches">
+            <button type="button" class="filter-btn active" data-filter="toutes">Toutes</button>
+            <button type="button" class="filter-btn" data-filter="cultes">Cultes</button>
+            <button type="button" class="filter-btn" data-filter="priere">Prière</button>
+            <button type="button" class="filter-btn" data-filter="jeunesse">Jeunesse</button>
+            <button type="button" class="filter-btn" data-filter="solidarite">Solidarité</button>
+          </div>
+        </div>
+
+        <div id="posters-grid" class="posters-grid"></div>
+
+        <!-- Galerie photographique du sanctuaire -->
+        <div class="gallery-block">
+          <div class="section-head-center" style="margin-bottom: 24px;">
+            <span class="kicker">DÉCOUVRIR LE SANCTUAIRE</span>
+            <h3>La vie et la beauté de l’Église CEMA</h3>
+          </div>
+          <div class="sanctuary-gallery">
+            <figure class="gallery-tile">
+              <img src="./assets/cema-1-marche.jpg" alt="Fidèles marchant vers les grandes portes ouvertes de l’Église CEMA" loading="lazy" />
+              <figcaption><strong>L’accueil sur le parvis</strong><span>Une communauté chaleureuse qui avance ensemble chaque dimanche.</span></figcaption>
+            </figure>
+            <figure class="gallery-tile">
+              <img src="./assets/cema-2-entree.jpg" alt="Intérieur du sanctuaire Église CEMA avec ses vitraux et bancs" loading="lazy" />
+              <figcaption><strong>La nef &amp; l’assemblée</strong><span>Un sanctuaire lumineux où chaque famille trouve sa place.</span></figcaption>
+            </figure>
+            <figure class="gallery-tile">
+              <img src="./assets/cema-3-chaire.jpg" alt="La chaire sculptée, la Bible ouverte et la croix dorée de l’Église CEMA" loading="lazy" />
+              <figcaption><strong>La chaire &amp; la Parole</strong><span>La Parole de Dieu annoncée avec clarté, foi et respect.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : HORAIRES DES CULTES & SEMAINE -->
+    <section id="programmes" class="section section-deep">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="kicker">HORAIRES &amp; RENDEZ-VOUS</span>
+          <h2>Nos rendez-vous de la semaine</h2>
+          <p class="section-lead light">
+            Chaque semaine, nos portes sont grandes ouvertes pour prier, étudier la Parole et grandir ensemble.
+          </p>
+        </div>
+        <div id="schedule-grid" class="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : NOTRE VISION & MINISTÈRES -->
+    <section id="ministeres" class="section section-light">
+      <div class="container">
+        <div class="vision-banner">
+          <div>
+            <span class="kicker">PREMIÈRE VISITE À L’ÉGLISE CEMA ?</span>
+            <h2>Vous avez déjà votre place parmi nous</h2>
+            <p>
+              Que vous découvriez la foi chrétienne ou que vous cherchiez une famille spirituelle vivante, notre équipe
+              d’accueil vous reçoit avec simplicité, respect et chaleur dès votre arrivée sur le parvis.
+            </p>
+          </div>
+          <a href="#contact" class="btn-navy">Planifier ma visite</a>
+        </div>
+
+        <div class="section-head-center" style="margin-top: 56px;">
+          <span class="kicker">SERVIR ENSEMBLE</span>
+          <h2>Nos ministères &amp; départements</h2>
+        </div>
+        <div id="ministries-grid" class="ministries-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : PRÉDICATIONS & ENSEIGNEMENTS -->
+    <section id="messages" class="section section-cream">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="kicker">LA PAROLE DE LA CHAIRE</span>
+          <h2>Enseignements &amp; notes de prédication</h2>
+          <p class="section-lead">
+            Relisez les points essentiels des messages partagés à la chaire de l’Église CEMA pour méditer toute la semaine.
+          </p>
+        </div>
+        <div id="messages-grid" class="messages-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : INTENTION DE PRIÈRE & CONTACT -->
+    <section id="contact" class="section section-deep">
+      <div class="container contact-layout">
+        <div class="contact-card">
+          <span class="kicker">NOUS PRIONS AVEC VOUS</span>
+          <h2>Déposer une intention de prière</h2>
+          <p class="section-lead light">
+            Partagez un sujet de prière, une action de grâce ou une demande d’écoute pastorale. Votre message est traité avec bienveillance.
+          </p>
+          <form id="prayer-form" class="prayer-form">
+            <label>
+              <span>Votre nom (ou « Anonyme »)</span>
+              <input id="prayer-name" type="text" maxlength="80" placeholder="Ex. Frère Kouassi ou Anonyme" />
+            </label>
+            <label>
+              <span>Sujet</span>
+              <select id="prayer-topic">
+                <option value="Famille & foyer">Famille &amp; foyer</option>
+                <option value="Santé & guérison">Santé &amp; guérison</option>
+                <option value="Travail, études & projets">Travail, études &amp; projets</option>
+                <option value="Action de grâce">Action de grâce</option>
+                <option value="Demande d’entretien pastoral">Demande d’entretien pastoral</option>
+              </select>
+            </label>
+            <label>
+              <span>Votre intention</span>
+              <textarea id="prayer-message" rows="4" maxlength="700" required placeholder="Écrivez librement votre sujet de prière…"></textarea>
+            </label>
+            <button type="submit" class="btn-gold full">Envoyer mon intention de prière</button>
+            <div id="prayer-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <span class="kicker">NOUS TROUVER &amp; NOUS ÉCRIRE</span>
+          <h2>Contact &amp; Accueil CEMA</h2>
+          <ul class="info-list">
+            <li>
+              <strong>Adresse du sanctuaire</strong>
+              <span id="contact-adresse"></span>
+            </li>
+            <li>
+              <strong>Téléphone / Secrétariat</strong>
+              <span id="contact-tel"></span>
+            </li>
+            <li>
+              <strong>E-mail</strong>
+              <span id="contact-email"></span>
+            </li>
+            <li>
+              <strong>Horaires d’accueil</strong>
+              <span id="contact-accueil"></span>
+            </li>
+          </ul>
+          <div class="contact-actions">
+            <a id="btn-whatsapp" class="btn-emerald" href="#" target="_blank" rel="noopener noreferrer">
+              Écrire sur WhatsApp
+            </a>
+            <button id="btn-revoir-entree" type="button" class="btn-outline-light">
+              Revoir la marche vers l’église ↑
+            </button>
+          </div>
+          <div id="saved-prayers-box" class="saved-prayers hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ÉGLISE CEMA</strong>
+        <p>Bienvenue dans la maison de Dieu — Foi, Parole, Prière et Fraternité.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#entree">Entrée</a>
+        <a href="#affiches">Affiches</a>
+        <a href="#programmes">Cultes</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Affiche plein écran + Téléchargement PNG -->
+  <div id="poster-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-backdrop" id="pm-backdrop"></div>
+    <div class="modal-card">
+      <div id="pm-visual" class="pm-visual"></div>
+      <div class="pm-body">
+        <h3 id="pm-title"></h3>
+        <p id="pm-details"></p>
+        <div class="pm-actions">
+          <button id="pm-download" type="button" class="btn-gold">Télécharger l’affiche (PNG)</button>
+          <button id="pm-close" type="button" class="btn-navy">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Message / Prédication -->
+  <div id="message-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+    <div class="modal-backdrop" id="mm-backdrop"></div>
+    <div class="modal-card modal-card-text">
+      <span id="mm-meta" class="kicker"></span>
+      <h3 id="mm-title"></h3>
+      <p id="mm-resume"></p>
+      <ul id="mm-points" class="mm-points"></ul>
+      <div class="pm-actions">
+        <button id="mm-close" type="button" class="btn-navy">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
