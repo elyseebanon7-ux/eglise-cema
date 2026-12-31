@@ -42,26 +42,31 @@ function getScrollProgress() {
 }
 
 function updateStoryOverlays(p) {
-  // Légendes des 4 actes
+  // Légendes des 5 actes (Service d'Ordre -> Autorisation -> Entrée & Bancs -> Chaire -> Bienvenue CEMA)
   let activeIdx = 0;
-  if (p < 0.28) {
+  if (p < 0.13) {
     activeIdx = 0;
-    elStepPill.textContent = "Étape 1 / 4 · En chemin vers l’église";
+    elStepPill.textContent = "Étape 1 / 5 · Service d’Ordre devant le temple";
     elCaption.textContent =
-      "Un groupe de fidèles marche ensemble vers l’Église CEMA et entre par les grandes portes ouvertes.";
-  } else if (p < 0.56) {
+      "Deux agents du Service d’Ordre veillent devant les portes du temple pendant que les fidèles avancent.";
+  } else if (p < 0.31) {
     activeIdx = 1;
-    elStepPill.textContent = "Étape 2 / 4 · Entrée & installation sur les bancs";
+    elStepPill.textContent = "Étape 2 / 5 · Autorisation d’entrer";
+    elCaption.textContent =
+      "Les deux agents du Service d’Ordre ouvrent le passage et invitent le groupe à entrer dans l’Église CEMA.";
+  } else if (p < 0.59) {
+    activeIdx = 2;
+    elStepPill.textContent = "Étape 3 / 5 · Entrée & installation sur les bancs";
     elCaption.textContent =
       "Dans la lumière des vitraux, les fidèles avancent dans l’allée centrale et s’asseyent dans les rangées.";
   } else if (p < 0.80) {
-    activeIdx = 2;
-    elStepPill.textContent = "Étape 3 / 4 · L’assemblée assise face à la chaire";
+    activeIdx = 3;
+    elStepPill.textContent = "Étape 4 / 5 · L’assemblée assise face à la chaire";
     elCaption.textContent =
       "Toute l’assemblée est recueillie devant la chaire, la Bible ouverte et la croix illuminée.";
   } else {
-    activeIdx = 3;
-    elStepPill.textContent = "Étape 4 / 4 · Bienvenue à l’église CEMA";
+    activeIdx = 4;
+    elStepPill.textContent = "Étape 5 / 5 · Bienvenue à l’église CEMA";
     elCaption.textContent =
       "Vous êtes dans le sanctuaire. Continuez à descendre pour découvrir nos affiches et programmes.";
   }

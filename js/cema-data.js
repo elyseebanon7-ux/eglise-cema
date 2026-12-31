@@ -143,6 +143,10 @@ export const CEMA_MINISTERES = [
     description: "Porter les fardeaux dans la prière et accompagner chaque membre dans les saisons de la vie.",
   },
   {
+    titre: "Service d’Ordre & Protocole",
+    description: "Veiller avec bienveillance sur le temple, accueillir chaque fidèle dès le parvis et assurer l’ordre des cultes.",
+  },
+  {
     titre: "Accueil & Solidarité",
     description: "Offrir un accueil chaleureux à chaque visiteur et soutenir concrètement les plus démunis.",
   },
